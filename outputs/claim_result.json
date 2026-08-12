@@ -1,0 +1,62 @@
+{
+  "raw_texts": [
+    "On 2024-10-05, I, Sarah Johnson, was involved in a minor rear-end auto accident at an intersection in Fairfax, VA. My car\u2019s rear bumper and trunk were dented. I hold auto policy AUT-555821 with Aurora Insurance. The repair shop estimate is $1,450 for parts and labor. I did not suffer any serious injuries, but I had mild neck stiffness and visited an urgent care clinic the next day, with a medical bill of $120. I am submitting this claim to cover the vehicle repair costs and the urgent care visit."
+  ],
+  "extracted_fields": {
+    "policy_type": "Auto",
+    "claim_amount": 1450.0,
+    "incident_date": "2024-10-05"
+  },
+  "triage": {
+    "priority": "High",
+    "claim_type": "Auto"
+  },
+  "summary": "On October 5, 2024, Sarah Johnson was involved in a minor rear-end auto accident at an intersection in Fairfax, VA. Her vehicle sustained damage to the rear bumper and trunk, with repair costs estimated at $1,450. Sarah holds an auto insurance policy (AUT-555821) with Aurora Insurance. Although she did not suffer serious injuries, she experienced mild neck stiffness and incurred a medical bill of $120 from an urgent care visit the following day. This claim is submitted to cover both the vehicle repair costs and the medical expenses. The claim has been prioritized as high due to the nature of the incident.",
+  "issues": [
+    "LLM-note: - Missing fields: claimant_name (Sarah Johnson) and medical expenses related to the urgent care visit ($120).\n- The extracted claim_amount only includes vehicle repair costs ($1,450) and does not account for the medical expenses, which should be included in the total claim amount.\n- No contradictions were found in the provided text and extracted fields.",
+    "Missing field: claimant_name"
+  ],
+  "trace": [
+    {
+      "timestamp": "2025-12-15 20:41:31",
+      "agent": "ExtractionAgent",
+      "action": "extract_fields",
+      "info": {
+        "entities": [],
+        "policy_guess": "Auto",
+        "claimant_name": null,
+        "claim_amount": 1450.0,
+        "incident_date": "2024-10-05"
+      }
+    },
+    {
+      "timestamp": "2025-12-15 20:41:35",
+      "agent": "ValidationAgent",
+      "action": "validate_fields",
+      "info": {
+        "issues": [
+          "Missing field: claimant_name"
+        ],
+        "llm_note_present": true
+      }
+    },
+    {
+      "timestamp": "2025-12-15 20:41:35",
+      "agent": "TriageAgent",
+      "action": "assign_triage",
+      "info": {
+        "priority": "High",
+        "claim_type": "Auto",
+        "amount": 1450.0
+      }
+    },
+    {
+      "timestamp": "2025-12-15 20:41:38",
+      "agent": "SummarizationAgent",
+      "action": "summarize_claim",
+      "info": {
+        "summary_preview": "On October 5, 2024, Sarah Johnson was involved in a minor rear-end auto accident at an intersection in Fairfax, VA. Her "
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Core libraries for ClaimCopilot project
+
+openai
+transformers
+python-dotenv
+tqdm
+scikit-learn
